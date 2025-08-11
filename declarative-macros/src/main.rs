@@ -1,5 +1,10 @@
 macro_rules! unit {
-    ($name:ident, $suffix:literal) => {
+    ($($name:ident :: $suffix:literal),* $(,)?) => {
+        $(
+            unit!(@ $name, $suffix);
+        )*
+    };
+    (@ $name:ident, $suffix:literal) => {
         #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
         pub struct $name(pub f64);
 
@@ -27,8 +32,10 @@ macro_rules! unit {
     };
 }
 
-unit!(Meter, "m");
-unit!(Second, "s");
+unit! {
+    Meter :: "m",
+    Second :: "s",
+}
 
 fn main() {
     let a = Meter(1.0);
