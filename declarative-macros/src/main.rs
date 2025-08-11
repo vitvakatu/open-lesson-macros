@@ -1,56 +1,34 @@
-// === Meters ===
+macro_rules! unit {
+    ($name:ident, $suffix:literal) => {
+        #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
+        pub struct $name(pub f64);
 
-#[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
-pub struct Meter(pub f64);
+        impl std::ops::Add for $name {
+            type Output = Self;
 
-impl std::ops::Add for Meter {
-    type Output = Meter;
+            fn add(self, other: Self) -> Self::Output {
+                $name(self.0 + other.0)
+            }
+        }
 
-    fn add(self, other: Meter) -> Meter {
-        Meter(self.0 + other.0)
-    }
+        impl std::ops::Sub for $name {
+            type Output = Self;
+
+            fn sub(self, other: Self) -> Self::Output {
+                $name(self.0 - other.0)
+            }
+        }
+
+        impl std::fmt::Display for $name {
+            fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                write!(f, "{} {}", self.0, $suffix)
+            }
+        }
+    };
 }
 
-impl std::ops::Sub for Meter {
-    type Output = Meter;
-
-    fn sub(self, other: Meter) -> Meter {
-        Meter(self.0 - other.0)
-    }
-}
-
-impl std::fmt::Display for Meter {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{} m", self.0)
-    }
-}
-
-// === Seconds ===
-
-#[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
-pub struct Second(pub f64);
-
-impl std::ops::Add for Second {
-    type Output = Second;
-
-    fn add(self, other: Second) -> Second {
-        Second(self.0 + other.0)
-    }
-}
-
-impl std::ops::Sub for Second {
-    type Output = Second;
-
-    fn sub(self, other: Second) -> Second {
-        Second(self.0 - other.0)
-    }
-}
-
-impl std::fmt::Display for Second {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{} s", self.0)
-    }
-}
+unit!(Meter, "m");
+unit!(Second, "s");
 
 fn main() {
     let a = Meter(1.0);
