@@ -1,4 +1,5 @@
 #![allow(unused, dead_code)]
+use clap::Parser;
 
 #[derive(Debug, serde::Serialize, serde::Deserialize)]
 struct Config {
@@ -24,19 +25,22 @@ enum Unit {
     Second,
 }
 
-fn main() {
-    let args = std::env::args().skip(1).collect::<Vec<String>>();
-    let config_path = args.get(0).expect("No config path provided");
-    let default_precision = args
-        .get(1)
-        .map(|s| s.parse::<usize>().expect("Invalid precision"));
-    if let Some(precision) = default_precision {
-        DEFAULT_PRECISION
-            .set(precision)
-            .expect("Failed to set default precision");
-    }
+#[derive(Debug, clap::Parser)]
+#[clap(version, about)]
+struct Args {
+    config_path: String,
+    #[clap(short, long, default_value = "2")]
+    default_precision: usize,
+}
 
-    let config_file = std::fs::read_to_string(config_path).expect("Failed to read config file");
+fn main() {
+    let args = Args::parse();
+    DEFAULT_PRECISION
+        .set(args.default_precision)
+        .expect("Failed to set default precision");
+
+    let config_file =
+        std::fs::read_to_string(args.config_path).expect("Failed to read config file");
     let config: Config = serde_json::from_str(&config_file).expect("Failed to parse config file");
     println!("{config:#?}");
 }
