@@ -1,12 +1,12 @@
 #![allow(unused, dead_code)]
 
-#[derive(Debug)]
+#[derive(Debug, serde::Serialize)]
 struct Config {
     precision: usize,
     unit: Unit,
 }
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, serde::Serialize)]
 enum Unit {
     #[default]
     Meter,
@@ -18,5 +18,8 @@ fn main() {
         precision: 5,
         unit: Unit::Meter,
     };
-    println!("{config:#?}");
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&config).expect("Failed to serialize config")
+    );
 }
