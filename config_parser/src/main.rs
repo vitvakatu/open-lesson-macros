@@ -2,11 +2,18 @@
 
 #[derive(Debug, serde::Serialize, serde::Deserialize)]
 struct Config {
+    #[serde(default = "default_precision")]
     precision: usize,
+    #[serde(default)]
     unit: Unit,
 }
 
+fn default_precision() -> usize {
+    2
+}
+
 #[derive(Debug, Default, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "kebab-case")]
 enum Unit {
     #[default]
     Meter,
