@@ -1,0 +1,12 @@
+[package]
+name = "config_parser"
+version = "0.1.0"
+edition = "2024"
+authors = ["Ilia Bogdanov"]
+description = "This is an educational example of using serde and clap libraries"
+publish = false
+
+[dependencies]
+clap = { version = "4.5.45", features = ["derive"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.142"
