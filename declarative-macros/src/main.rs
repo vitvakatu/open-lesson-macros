@@ -35,6 +35,7 @@ macro_rules! unit {
 unit! {
     Meter :: "m",
     Second :: "s",
+    Milliseconds :: "ms",
 }
 
 fn main() {
