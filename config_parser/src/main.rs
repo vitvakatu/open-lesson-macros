@@ -1,12 +1,12 @@
 #![allow(unused, dead_code)]
 
-#[derive(Debug, serde::Serialize)]
+#[derive(Debug, serde::Serialize, serde::Deserialize)]
 struct Config {
     precision: usize,
     unit: Unit,
 }
 
-#[derive(Debug, Default, serde::Serialize)]
+#[derive(Debug, Default, serde::Serialize, serde::Deserialize)]
 enum Unit {
     #[default]
     Meter,
@@ -14,12 +14,7 @@ enum Unit {
 }
 
 fn main() {
-    let config = Config {
-        precision: 5,
-        unit: Unit::Meter,
-    };
-    println!(
-        "{}",
-        serde_json::to_string_pretty(&config).expect("Failed to serialize config")
-    );
+    let config_file = std::fs::read_to_string("config.json").expect("Failed to read config file");
+    let config: Config = serde_json::from_str(&config_file).expect("Failed to parse config file");
+    println!("{config:#?}");
 }
