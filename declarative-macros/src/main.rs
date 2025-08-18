@@ -1,4 +1,7 @@
 macro_rules! unit {
+    () => {
+        compile_error!(r#"Usage: unit!(Meter :: "m", Second :: "s", Milliseconds :: "ms")"#);
+    };
     ($($name:ident :: $suffix:literal),* $(,)?) => {
         $(
             unit!(@ $name, $suffix);
@@ -32,20 +35,6 @@ macro_rules! unit {
     };
 }
 
-unit! {
-    Meter :: "m",
-    Second :: "s",
-    Milliseconds :: "ms",
-}
+unit! {}
 
-fn main() {
-    let a = Meter(1.0);
-    let b = Meter(2.0);
-    let c = a + b;
-    println!("{}", c);
-
-    let d = Second(5.0);
-    let e = Second(4.0);
-    let f = d - e;
-    println!("{}", f);
-}
+fn main() {}
